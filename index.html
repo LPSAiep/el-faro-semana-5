@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El Faro | Periódico Digital</title>
+
+  <!-- SECCIÓN: FUENTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- SECCIÓN: FRAMEWORK UI (Bulma) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"> <!-- 【2-83289e】 -->
+
+  <!-- SECCIÓN: ESTILOS PROPIOS -->
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body>
+
+  <!-- SECCIÓN: AVISOS (Topbar) -->
+  <div class="topbar" role="region" aria-label="Avisos superiores">
+    <div class="container">
+      <div class="columns is-vcentered is-mobile is-variable is-2">
+        <div class="column is-narrow">
+          <div class="tags has-addons">
+            <span class="tag is-label">AVISOS</span>
+            <span class="tag is-time" id="tsAvisos">--/--/---- --:--</span>
+          </div>
+        </div>
+
+        <div class="column">
+          <div class="is-flex is-align-items-center" style="gap:.5rem; flex-wrap:wrap;">
+            <span class="tag is-metric" id="mUsd">USD/CLP: —</span>
+            <span class="tag is-metric" id="mEur">EUR/CLP: —</span>
+            <span class="tag is-metric" id="mIpsa">IPSA: —</span>
+            <span class="tag is-metric" id="mCu">Cu: —</span>
+          </div>
+        </div>
+
+        <div class="column is-4-desktop is-12-mobile">
+          <div class="headline" id="headlineAviso">Cargando…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: NAVEGACIÓN (Navbar Sticky) -->
+  <nav class="navbar is-sticky" role="navigation" aria-label="Navegación principal">
+    <div class="container">
+      <div class="navbar-brand">
+        <a class="navbar-item" href="#inicio">
+          <img src="assets/img/el-faro-logo.png" alt="Logotipo El Faro" class="brand-logo">
+          <strong class="ml-2 brand-wordmark">EL FARO</strong>
+        </a>
+
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div id="navMenu" class="navbar-menu">
+        <div class="navbar-start">
+          <a class="navbar-item" href="#inicio">Inicio</a>
+          <a class="navbar-item" href="#generales">Noticias</a>
+          <a class="navbar-item" href="#deporte">Deporte</a>
+          <a class="navbar-item" href="#negocios">Negocios</a>
+          <a class="navbar-item" href="#multimedia">Multimedia</a>
+          <a class="navbar-item" href="#contacto">Contacto</a>
+        </div>
+
+        <div class="navbar-end">
+          <div class="navbar-item">
+            <div class="tags has-addons">
+              <span class="tag is-dark">Reloj</span>
+              <span class="tag is-info" id="reloj">--/--/---- --:--:--</span>
+            </div>
+          </div>
+
+          <div class="navbar-item">
+            <span class="tag is-light" id="contador-total">Artículos en el sitio: 0</span>
+          </div>
+
+          <div class="navbar-item">
+            <button id="btnRecargar" class="button is-link is-light is-small">Recargar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN: HERO (Portada + accesos fuera del menú + destacado) -->
+  <header class="hero is-medium faro-hero" id="inicio">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-vcentered is-variable is-6">
+
+          <div class="column is-6">
+            <h1 class="title is-1 faro-title">EL FARO</h1>
+            <p class="subtitle is-4 faro-subtitle"><em>Luz en la información científica, tecnológica e informática</em></p>
+
+            <!-- SECCIÓN: ACCESOS FUERA DEL MENÚ -->
+            <div class="buttons mt-4">
+              <a class="button is-info is-light" href="#multimedia">Multimedia</a>
+              <a class="button is-link is-light" href="#contacto">Contacto</a>
+              <a class="button is-light" href="#opinion">Opinión</a>
+              <a class="button is-light" href="#ciencia">Ciencia</a>
+              <a class="button is-light" href="#chile">Chile</a>
+            </div>
+
+            <!-- SECCIÓN: CONTADORES POR SECCIÓN -->
+            <p class="mt-4">
+              <span class="tag is-dark">Noticias</span> <span class="tag is-warning" id="contador">0</span>
+              <span class="tag is-dark ml-2">Deporte</span> <span class="tag is-warning" id="contador-deporte">0</span>
+              <span class="tag is-dark ml-2">Negocios</span> <span class="tag is-warning" id="contador-negocios">0</span>
+            </p>
+          </div>
+
+          <div class="column is-6">
+            <div class="card faro-card">
+              <div class="card-image">
+                <figure class="image is-16by9 is-cover">
+                  <img id="imgDestacado" src="" alt="Imagen destacada" loading="eager" decoding="async" referrerpolicy="no-referrer">
+                </figure>
+              </div>
+              <div class="card-content">
+                <div class="is-flex is-justify-content-space-between is-align-items-center" style="gap:.75rem; flex-wrap:wrap;">
+                  <span class="tag is-info" id="catDestacado">Categoría</span>
+                  <span class="tag is-light" id="fechaDestacado">--/--/----</span>
+                </div>
+                <p class="title is-4 mt-3" id="tituloDestacado">—</p>
+                <p class="content" id="textoDestacado">—</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECCIÓN: NOTICIAS GENERALES (destacado + otros pequeños + formulario) -->
+    <section class="section" id="generales">
+      <div class="container">
+        <div class="section-shell">
+
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Noticias Generales</h2>
+            <span class="tag is-light">Últimas y análisis</span>
+          </div>
+
+          <div class="columns is-variable is-5">
+            <div class="column is-8">
+              <div class="card faro-card">
+                <div class="card-image">
+                  <figure class="image is-16by9 is-cover">
+                    <img id="imgFeature" src="" alt="Imagen destacada de noticias" loading="eager" decoding="async" referrerpolicy="no-referrer">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="is-flex is-justify-content-space-between is-align-items-center" style="gap:.75rem; flex-wrap:wrap;">
+                    <span class="tag is-info" id="catFeature">Categoría</span>
+                    <span class="tag is-light" id="fechaFeature">--/--/----</span>
+                  </div>
+                  <p class="title is-3 mt-3" id="tituloFeature">—</p>
+                  <p class="content" id="textoFeature">—</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="column is-4">
+              <h3 class="title is-5">Otros artículos</h3>
+              <div id="listaSecundarios"></div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN: FORMULARIO ARTÍCULO -->
+          <div class="box mt-5">
+            <h3 class="title is-5">Agregar Artículo</h3>
+            <form id="form-articulo">
+              <div class="field">
+                <label class="label" for="titulo">Título</label>
+                <div class="control">
+                  <input class="input" type="text" id="titulo" placeholder="Título" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="texto">Descripción</label>
+                <div class="control">
+                  <textarea class="textarea" id="texto" placeholder="Descripción" required></textarea>
+                </div>
+              </div>
+
+              <div class="field is-grouped">
+                <div class="control"><button class="button is-link" type="submit">Agregar Artículo</button></div>
+                <div class="control"><button class="button is-light" type="reset">Limpiar</button></div>
+              </div>
+
+              <p class="help" id="msgArticulo"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: OPINIÓN -->
+    <section class="section" id="opinion">
+      <div class="container">
+        <div class="section-shell">
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Opinión</h2>
+            <span class="tag is-light">Columnas y análisis</span>
+          </div>
+          <div class="columns is-multiline" id="cardsOpinion"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CIENCIA -->
+    <section class="section" id="ciencia">
+      <div class="container">
+        <div class="section-shell">
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Ciencia</h2>
+            <span class="tag is-light">Investigación y tendencias</span>
+          </div>
+          <div class="columns is-multiline" id="cardsCiencia"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CHILE CIENCIA & INFORMÁTICA -->
+    <section class="section" id="chile">
+      <div class="container">
+        <div class="section-shell">
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Chile: Ciencia &amp; Informática</h2>
+            <span class="tag is-light">Ecosistema nacional y región</span>
+          </div>
+          <div class="columns is-multiline" id="cardsChile"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: MULTIMEDIA (vídeos linkeados + audio) -->
+    <section class="section" id="multimedia">
+      <div class="container">
+        <div class="section-shell">
+
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Multimedia</h2>
+            <span class="tag is-light">Vídeo y audio</span>
+          </div>
+
+          <div class="columns is-variable is-6 is-multiline">
+            <div class="column is-6-tablet is-12-mobile">
+              <div class="card faro-card">
+                <div class="card-content">
+                  <div class="video-frame" id="ytSlot1" data-yt="https://www.youtube.com/watch?v=2ePf9rue1Ao"></div>
+                  <p class="title is-6 media-title" id="ytTitle1">Vídeo</p>
+                  <p class="is-size-7 media-link" id="ytMeta1">YouTube</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="column is-6-tablet is-12-mobile">
+              <div class="card faro-card">
+                <div class="card-content">
+                  <div class="video-frame" id="ytSlot2" data-yt="https://www.youtube.com/watch?v=HPRURtORnis"></div>
+                  <p class="title is-6 media-title" id="ytTitle2">Vídeo</p>
+                  <p class="is-size-7 media-link" id="ytMeta2">YouTube</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="columns is-variable is-6 mt-4">
+            <div class="column">
+              <div class="box">
+                <audio controls style="width:100%;">
+                  <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                </audio>
+              </div>
+            </div>
+            <div class="column">
+              <div class="box">
+                <audio controls style="width:100%;">
+                  <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+                </audio>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: DEPORTE -->
+    <section class="section" id="deporte">
+      <div class="container">
+        <div class="section-shell">
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Deporte</h2>
+            <span class="tag is-light">Tecnología aplicada</span>
+          </div>
+          <div class="columns is-multiline" id="cardsDeporte"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: NEGOCIOS -->
+    <section class="section" id="negocios">
+      <div class="container">
+        <div class="section-shell">
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Negocios</h2>
+            <span class="tag is-light">Industria y TI</span>
+          </div>
+          <div class="columns is-multiline" id="cardsNegocios"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CONTACTO -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-shell">
+          <div class="section-header">
+            <h2 class="title is-3 mb-0">Contacto</h2>
+            <span class="tag is-light">Escríbenos</span>
+          </div>
+          <div class="box">
+            <form id="contacto-form">
+              <div class="field">
+                <label class="label" for="nombre">Nombre</label>
+                <div class="control"><input class="input" type="text" id="nombre" placeholder="Nombre" required></div>
+              </div>
+              <div class="field">
+                <label class="label" for="mensaje">Mensaje</label>
+                <div class="control"><textarea class="textarea" id="mensaje" placeholder="Mensaje" required></textarea></div>
+              </div>
+              <button class="button is-link" type="submit">Enviar</button>
+              <p class="help" id="msgContacto"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECCIÓN: FOOTER (Grande) -->
+  <footer class="faro-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="columns is-variable is-6">
+          <div class="column is-4">
+            <h3 class="title is-4">EL FARO</h3>
+            <p class="subtitle is-6">Periódico Digital</p>
+            <p class="footer-muted">Valparaíso, Chile</p>
+          </div>
+
+          <div class="column is-4">
+            <h4 class="title is-6">Secciones</h4>
+            <ul>
+              <li><a href="#generales">Noticias</a></li>
+              <li><a href="#deporte">Deporte</a></li>
+              <li><a href="#negocios">Negocios</a></li>
+              <li><a href="#multimedia">Multimedia</a></li>
+            </ul>
+          </div>
+
+          <div class="column is-4">
+            <h4 class="title is-6">Resumen</h4>
+            <div class="tags has-addons">
+              <span class="tag is-dark">Artículos</span>
+              <span class="tag is-light" id="contador-total-footer">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container is-flex is-justify-content-space-between is-align-items-center" style="gap:1rem; flex-wrap:wrap;">
+        <span class="footer-muted">© 2026 El Faro</span>
+        <span class="footer-muted">Framework UI · Cards · AJAX</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SECCIÓN: SCRIPTS -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
